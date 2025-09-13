@@ -1,0 +1,114 @@
+[gd_scene load_steps=14 format=3 uid="uid://bpoq2yudfe010"]
+
+[ext_resource type="Script" uid="uid://dsw2gr6iqgn7b" path="res://scenarios/characters/player_2d/index.gd" id="1_8hsim"]
+[ext_resource type="Texture2D" uid="uid://utcw5uajwhq" path="res://sprites/Personagem-Sheet.png" id="2_52b7p"]
+[ext_resource type="Script" uid="uid://nms25gs4rjyt" path="res://scenarios/characters/player_2d/label_coins.gd" id="3_pcvwj"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bjd2d"]
+radius = 5.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_71tyt"]
+atlas = ExtResource("2_52b7p")
+region = Rect2(32, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nxhdi"]
+atlas = ExtResource("2_52b7p")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jy4tg"]
+atlas = ExtResource("2_52b7p")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r04eu"]
+atlas = ExtResource("2_52b7p")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5htpi"]
+atlas = ExtResource("2_52b7p")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pcvwj"]
+atlas = ExtResource("2_52b7p")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m0v3o"]
+atlas = ExtResource("2_52b7p")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_te8rn"]
+atlas = ExtResource("2_52b7p")
+region = Rect2(96, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6ky36"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_71tyt")
+}],
+"loop": true,
+"name": &"fall",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nxhdi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jy4tg")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r04eu")
+}],
+"loop": true,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5htpi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pcvwj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m0v3o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_te8rn")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[node name="player" type="CharacterBody2D"]
+script = ExtResource("1_8hsim")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_bjd2d")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(1, 0)
+sprite_frames = SubResource("SpriteFrames_6ky36")
+animation = &"fall"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Control" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/Control"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+script = ExtResource("3_pcvwj")
